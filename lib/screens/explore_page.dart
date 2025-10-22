@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:scrollable_widgets/api/mock_yummy_service.dart';
+import 'package:scrollable_widgets/components/category_section.dart';
 import 'package:scrollable_widgets/components/restaurant_section.dart';
 
 class ExplorePage extends StatelessWidget {
@@ -23,8 +24,7 @@ class ExplorePage extends StatelessWidget {
             scrollDirection: Axis.vertical,
             children: [
               RestaurantSection(restaurants: restaurants),
-              // TODO: Add CategorySection
-              Container(height: 300, color: Colors.green),
+              CategorySection(categories: categories),
               // TODO: Add PostSection
               Container(height: 300, color: Colors.orange),
             ],
