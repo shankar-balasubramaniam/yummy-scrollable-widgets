@@ -17,8 +17,18 @@ class ExplorePage extends StatelessWidget {
           final restaurants = snapshot.data?.restaurants ?? [];
           final categories = snapshot.data?.categories ?? [];
           final posts = snapshot.data?.friendPosts ?? [];
-          // TODO: Wrap in a ListView
-          return RestaurantSection(restaurants: restaurants);
+
+          return ListView(
+            shrinkWrap: true,
+            scrollDirection: Axis.vertical,
+            children: [
+              RestaurantSection(restaurants: restaurants),
+              // TODO: Add CategorySection
+              Container(height: 300, color: Colors.green),
+              // TODO: Add PostSection
+              Container(height: 300, color: Colors.orange),
+            ],
+          );
         } else {
           return const Center(child: CircularProgressIndicator());
         }
